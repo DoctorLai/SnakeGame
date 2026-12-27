@@ -202,13 +202,24 @@ function openFullscreenWindow(source) {
   }
 }
 
-function scheduleFullscreenFallback() {
+function scheduleFullscreenFallback(request) {
   clearTimeout(fullscreenFallbackTimer);
-  fullscreenFallbackTimer = setTimeout(function () {
+  const timer = setTimeout(fallback, 250);
+  fullscreenFallbackTimer = timer;
+
+  // A popup request can reject after the timeout or after another click.
+  function fallback() {
+    if (fullscreenFallbackTimer !== timer) return;
+    clearTimeout(timer);
+    fullscreenFallbackTimer = null;
     if (!isFullscreen()) {
       openFullscreenWindow("fallback");
     }
-  }, 250);
+  }
+
+  if (request && typeof request.then === "function") {
+    request.then(() => clearTimeout(timer), fallback);
+  }
 }
 
 function toggleFullscreen() {
@@ -225,20 +236,7 @@ function toggleFullscreen() {
     return;
   }
   try {
-    const result = request.call(target);
-    scheduleFullscreenFallback();
-    // Popup documents can reject fullscreen requests; open the game in a real
-    // fullscreen browser window instead of silently doing nothing.
-    if (result && typeof result.catch === "function") {
-      result
-        .then(function () {
-          clearTimeout(fullscreenFallbackTimer);
-        })
-        .catch(function () {
-          clearTimeout(fullscreenFallbackTimer);
-          openFullscreenWindow("rejected");
-        });
-    }
+    scheduleFullscreenFallback(request.call(target));
   } catch (err) {
     openFullscreenWindow("thrown");
   }
@@ -247,6 +245,7 @@ function toggleFullscreen() {
 function onFullscreenChange() {
   if (isFullscreen()) {
     clearTimeout(fullscreenFallbackTimer);
+    fullscreenFallbackTimer = null;
   }
   const target = document.getElementById("tabs-canvas");
   if (target) {
@@ -277,6 +276,7 @@ function windowload() {
 
   // Keyboard: arrow keys / WASD steer the snake, space toggles pause.
   document.addEventListener("keydown", function (e) {
+    if (e.target !== canvas && e.target !== document.body) return;
     const code = e.which || e.keyCode;
     if (gameOver) {
       e.preventDefault();
@@ -289,7 +289,7 @@ function windowload() {
       return;
     }
     // Steer without scrolling a popup that is too short for the board.
-    if (e.target === canvas && code >= SnakeEngine.KEY.LEFT && code <= SnakeEngine.KEY.DOWN) {
+    if (code >= SnakeEngine.KEY.LEFT && code <= SnakeEngine.KEY.DOWN) {
       e.preventDefault();
     }
     game.setDirection(code);
