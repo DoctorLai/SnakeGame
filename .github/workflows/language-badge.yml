@@ -1,14 +1,16 @@
-name: Update Language Badge
+name: Update README badges
 
 on:
   push:
     branches: ["main"]
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: read
+  pull-requests: read
 
 concurrency:
   group: language-badge
@@ -16,35 +18,25 @@ concurrency:
 
 jobs:
   update:
-    name: Calculate JavaScript percentage
+    name: Render repository badges
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout default branch
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 0
 
-      - name: Update badge data
-        uses: actions/github-script@v9
+      - uses: actions/setup-node@v7
         with:
-          script: |
-            const fs = require("fs");
-            const { data } = await github.rest.repos.listLanguages({
-              owner: context.repo.owner,
-              repo: context.repo.repo
-            });
-            const total = Object.values(data).reduce((sum, bytes) => sum + bytes, 0);
-            const percentage = total === 0 ? 0 : ((data.JavaScript ?? 0) / total) * 100;
-            const badge = {
-              schemaVersion: 1,
-              label: "JavaScript",
-              message: `${percentage.toFixed(1)}%`,
-              color: "f1e05a"
-            };
-            const badgeJson = `{ "schemaVersion": ${badge.schemaVersion}, "label": ${JSON.stringify(badge.label)}, "message": ${JSON.stringify(badge.message)}, "color": ${JSON.stringify(badge.color)} }\n`;
-            fs.writeFileSync(`${process.env.RUNNER_TEMP}/javascript.json`, badgeJson);
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      - name: Build badges from GitHub data
+        run: npm run build:badges
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Publish badge branch
         run: |
@@ -56,16 +48,15 @@ jobs:
             git switch --detach origin/badges
           else
             git switch --orphan badges
-            git rm -rf --ignore-unmatch .
           fi
 
           mkdir -p .github/badges
-          cp "$RUNNER_TEMP/javascript.json" .github/badges/javascript.json
-          git add .github/badges/javascript.json
+          cp dist/badges/*.svg dist/badges/javascript.json .github/badges/
+          git add .github/badges
           if git diff --cached --quiet; then
-            echo "JavaScript percentage is unchanged."
+            echo "README badges are unchanged."
             exit 0
           fi
 
-          git commit -m "chore: update language badge"
+          git commit -m "chore: update README badges"
           git push origin HEAD:badges
