@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Snake Game tutorial: play classic Snake in Chrome</title>
+    <meta
+      name="description"
+      content="Install the Simple Snake Game Chrome extension and learn its controls, speeds, wall settings, and fullscreen mode. Free, offline, and in 25 languages."
+    />
+    <meta
+      name="keywords"
+      content="snake game, classic snake, play snake in Chrome, how to play snake, snake controls, fullscreen snake, offline game, browser game, Chrome extension"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/SnakeGame/" />
+    <link rel="icon" href="icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Simple Snake Game tutorial: play classic Snake in Chrome" />
+    <meta
+      property="og:description"
+      content="Install the Simple Snake Game Chrome extension and learn its controls, speeds, wall settings, and fullscreen mode. Free, offline, and in 25 languages."
+    />
+    <meta property="og:url" content="https://doctorlai.github.io/SnakeGame/" />
+    <meta property="og:image" content="https://doctorlai.github.io/SnakeGame/popup.png" />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        overflow-wrap: break-word;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      img {
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+        height: auto;
+        max-width: 100%;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Simple Snake Game tutorial</h1>
+      <p>
+        Simple Snake Game is a free Chrome extension that keeps the classic Snake game one click
+        away. It works offline and is available in 25 languages.
+      </p>
+      <p>
+        In this tutorial you install the game, learn the controls, and choose the speed and walls
+        that suit you.
+      </p>
+      <p>
+        <a
+          href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"
+          >Chrome Web Store</a
+        >
+        ·
+        <a href="https://github.com/DoctorLai/SnakeGame">Source code</a>
+        ·
+        <a href="https://helloacm.com/static/game/snake/">Play online</a>
+      </p>
+    </header>
+    <main>
+      <h2>1. Install the game</h2>
+      <p>
+        Open the game in the
+        <a
+          href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"
+          >Chrome Web Store</a
+        >
+        and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click the puzzle-piece
+        icon, then the pin next to <b>Simple Snake Game</b>.
+      </p>
+      <p>To run it from the source code instead, download the code with Git:</p>
+      <pre tabindex="0"><code>git clone https://github.com/DoctorLai/SnakeGame.git</code></pre>
+      <p>
+        Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click
+        <b>Load unpacked</b>, and select the <code>snake</code> folder.
+      </p>
+
+      <h2>2. Play</h2>
+      <p>Click the icon. The game starts as soon as the popup opens.</p>
+      <p>
+        <img
+          src="popup.png"
+          width="360"
+          height="455"
+          alt="The game popup, with the score, best score, and Fullscreen button above a green snake and a red apple"
+        />
+      </p>
+      <p>
+        Steer the green snake to the red apple. Each apple scores one point and makes the snake one
+        cell longer. The game ends when the snake runs into itself.
+      </p>
+      <ul>
+        <li>
+          <b>Turn:</b> press the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>,
+          or swipe on a touch screen.
+        </li>
+        <li><b>Pause or resume:</b> press <kbd>Space</kbd>.</li>
+        <li><b>Play again after Game Over:</b> press any key, or tap the board.</li>
+      </ul>
+      <p>Clicking outside the popup closes it and ends the game.</p>
+
+      <h2>3. Change the speed, walls, and language</h2>
+      <p>
+        The game keeps running while you change the settings, so press <kbd>Space</kbd> to pause it
+        first. Then open the <b>Setting</b> tab:
+      </p>
+      <ul>
+        <li>
+          <b>UI Language</b> offers 25 languages, including Simplified and Traditional Chinese.
+        </li>
+        <li>
+          <b>Speed</b> is SLOW, NORMAL, FAST, or AUTO. AUTO starts slow and speeds up when the snake
+          is 15 and then 25 cells long.
+        </li>
+        <li>
+          <b>Border</b> controls the walls. ON lets the snake go out through one wall and come back
+          through the opposite one. With OFF, hitting a wall ends the game.
+        </li>
+      </ul>
+      <p>
+        A new speed or border applies at once. Click <b>Save</b> to keep it for next time, and to
+        switch the language. To carry on playing, click the <b>Snake Game</b> tab and press
+        <kbd>Space</kbd>.
+      </p>
+
+      <h2>4. Play in fullscreen</h2>
+      <p>
+        Click <b>Fullscreen</b> above the board. This starts a new game in its own fullscreen
+        window. To close it, press <kbd>Ctrl+W</kbd>, or <kbd>Cmd+W</kbd> on a Mac.
+      </p>
+
+      <h2>5. Beat your best score</h2>
+      <p>
+        The game saves your best score as soon as you beat it. If Chrome sync is on, your best score
+        and settings follow you to your other computers.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both use cookies. The
+        extension itself has neither.
+        <a href="https://github.com/DoctorLai/SnakeGame/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <p>
+        <a href="https://github.com/DoctorLai/SnakeGame/blob/main/SUPPORT.md">Get help</a>
+      </p>
+    </footer>
+  </body>
+</html>

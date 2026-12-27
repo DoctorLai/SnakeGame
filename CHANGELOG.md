@@ -7,6 +7,27 @@ tooling. Chrome extension packages use the matching numeric version.
 
 ## Unreleased
 
+## 1.5.3 - 2026-12-27
+
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/SnakeGame/) that CI deploys to
+  GitHub Pages, with SEO metadata, a sitemap, Google Analytics, and Google
+  AdSense. `docs/site.json` turns the ads on or off and sets the client ID. The
+  extension itself still has no analytics or ad code.
+- Privacy policy section on the tutorial site's cookies and how to opt out.
+
+### Fixed
+
+- Two quick turns no longer kill the snake. The second turn now waits for the
+  next move instead of reversing the snake onto itself.
+- After you return from the Setting or Log tab, the arrow keys no longer switch
+  tabs and hide the board. They also no longer scroll a popup that is too short
+  for the board.
+- Fullscreen opens one window instead of two when Chrome rejects the request.
+- Corrected the claims that the extension has no third-party code or runtime
+  dependencies. It bundles jQuery, jQuery UI, and Bootstrap CSS.
+
 ### Security
 
 - Removed the unused Bootstrap JavaScript from the extension, resolving two

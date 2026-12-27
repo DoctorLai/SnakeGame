@@ -1,7 +1,7 @@
 # Contributing to Simple Snake Game
 
-Thanks for taking the time to contribute! This project is a small, dependency-free
-Chrome extension, so getting started is quick.
+Thanks for taking the time to contribute! This project is a small Chrome
+extension, so getting started is quick.
 
 ## Getting started
 
@@ -26,6 +26,7 @@ npm install
 | Check formatting only      | `npm run format:check` |
 | Validate metadata and i18n | `npm run validate`     |
 | Build the store `.zip`     | `npm run build`        |
+| Build the tutorial site    | `npm run build:site`   |
 | Check, then build          | `npm run release`      |
 
 Please run `npm run check` before opening a pull request; CI runs the same
@@ -43,7 +44,8 @@ command on Node 22 and 24.
 - `snake/js/engine.js` — pure, framework-free game logic (fully unit-tested).
 - `snake/js/game.js` — thin DOM/Canvas adapter that drives the engine.
 - `snake/js/main.js`, `translate.js`, `background.js` — settings, i18n, service worker.
-- `tests/` — Vitest unit tests for the engine.
+- `docs/` — tutorial site, deployed to GitHub Pages by CI.
+- `tests/` — Vitest unit tests for the engine and the tutorial site.
 
 ## Guidelines
 
