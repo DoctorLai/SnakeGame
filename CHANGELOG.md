@@ -21,6 +21,9 @@ tooling. Chrome extension packages use the matching numeric version.
 
 - Two quick turns no longer kill the snake. The second turn now waits for the
   next move instead of reversing the snake onto itself.
+- After you return from the Setting or Log tab, the arrow keys no longer switch
+  tabs and hide the board. They also no longer scroll a popup that is too short
+  for the board.
 - Corrected the claims that the extension has no third-party code or runtime
   dependencies. It bundles jQuery, jQuery UI, and Bootstrap CSS.
 

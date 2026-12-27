@@ -34,6 +34,10 @@ document.addEventListener(
     // init tabs
     $(function () {
       $("#tabs").tabs();
+      // A clicked tab keeps the focus, and its arrow keys switch tabs. Give them back to the game.
+      $("#text_game").click(function () {
+        $("#game").focus();
+      });
     });
     let about = $("textarea#about");
     about.html("App: " + app_name + "\nChrome Version: " + getChromeVersion() + "\n");

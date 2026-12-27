@@ -287,6 +287,10 @@ function windowload() {
       togglePause();
       return;
     }
+    // Steer without scrolling a popup that is too short for the board.
+    if (e.target === canvas && code >= SnakeEngine.KEY.LEFT && code <= SnakeEngine.KEY.DOWN) {
+      e.preventDefault();
+    }
     game.setDirection(code);
   });
   canvas.addEventListener("touchstart", onTouchStart, { passive: false });
