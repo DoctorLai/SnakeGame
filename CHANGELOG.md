@@ -24,6 +24,7 @@ tooling. Chrome extension packages use the matching numeric version.
 - After you return from the Setting or Log tab, the arrow keys no longer switch
   tabs and hide the board. They also no longer scroll a popup that is too short
   for the board.
+- Fullscreen opens one window instead of two when Chrome rejects the request.
 - Corrected the claims that the extension has no third-party code or runtime
   dependencies. It bundles jQuery, jQuery UI, and Bootstrap CSS.
 

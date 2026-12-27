@@ -235,6 +235,7 @@ function toggleFullscreen() {
           clearTimeout(fullscreenFallbackTimer);
         })
         .catch(function () {
+          clearTimeout(fullscreenFallbackTimer);
           openFullscreenWindow("rejected");
         });
     }
