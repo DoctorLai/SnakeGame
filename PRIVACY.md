@@ -13,9 +13,8 @@ For the extension:
 
 - **No personal data is collected.**
 - **No tracking, analytics, or advertising SDKs.**
-- **No data ever leaves your browser** through the extension.
-- The only data stored is your game settings, kept by Chrome via the
-  `chrome.storage.sync` API.
+- Chrome stores your settings and best score via `chrome.storage.sync` and may
+  [sync them across your devices](#about-chrome-sync).
 
 ## Information we collect
 
@@ -35,9 +34,6 @@ API, under a single key (`snake_game_settings`):
 | UI language        | Remember your chosen interface language         |
 | Speed setting      | Remember your preferred game speed              |
 | Border (wall) mode | Remember whether walls are solid or wrap-around |
-
-This data is not personal information and is never sent to the developer or any
-third party.
 
 ### About Chrome Sync
 
@@ -59,7 +55,7 @@ The extension requests a single permission:
 
 In the extension:
 
-- We do not make network or API requests of any kind.
+- The extension makes no network requests.
 - We do not use analytics, telemetry, cookies, or fingerprinting.
 - We do not use ad networks. The popup's promotional and donation links are
   static, and open a website only when you click them.

@@ -7,6 +7,14 @@ tooling. Chrome extension packages use the matching numeric version.
 
 ## Unreleased
 
+### Fixed
+
+- Keyboard input in settings and other controls no longer steers, pauses, or
+  restarts the game.
+- A late fullscreen rejection no longer opens a second game window.
+- Apples stay within rectangular boards and use a free cell even when random
+  placement misses it.
+
 ## 1.5.3 - 2026-12-27
 
 ### Added

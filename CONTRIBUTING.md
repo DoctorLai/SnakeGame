@@ -16,7 +16,7 @@ npm install
 
 | Task                       | Command                |
 | -------------------------- | ---------------------- |
-| Run all CI checks          | `npm run check`        |
+| Run project checks         | `npm run check`        |
 | Run the test suite         | `npm test`             |
 | Run tests in watch mode    | `npm run test:watch`   |
 | Generate a coverage report | `npm run coverage`     |
@@ -45,7 +45,7 @@ command on Node 22 and 24.
 - `snake/js/game.js` — thin DOM/Canvas adapter that drives the engine.
 - `snake/js/main.js`, `translate.js`, `background.js` — settings, i18n, service worker.
 - `docs/` — tutorial site, deployed to GitHub Pages by CI.
-- `tests/` — Vitest unit tests for the engine and the tutorial site.
+- `tests/` — Vitest tests for the game and the tutorial site.
 
 ## Guidelines
 
@@ -60,14 +60,17 @@ The project has two independent translation layers:
 
 - **In-app UI strings** live in [`snake/lang/`](snake/lang) as one `*.js` file
   per language (for example `en-us.js`, `zh-cn.js`). To add a UI language, copy
-  an existing file, translate the values, register it in the `get_lang()` switch
-  in [`snake/js/translate.js`](snake/js/translate.js), and add an `<option>` to
-  the language selector in [`snake/main.html`](snake/main.html). When you add a
-  new UI string, add its key to **every** file so no language regresses.
+  an existing file, give its translation object a unique name, and translate the
+  values. Load the file with a `<script>` and add a matching language `<option>`
+  in [`snake/main.html`](snake/main.html). Register the object in `get_lang()`
+  in [`snake/js/translate.js`](snake/js/translate.js) and the language code in
+  `expectedUiLanguages` in [`scripts/validate.js`](scripts/validate.js). When you
+  add a new UI string, add its key to **every** file so no language regresses.
 - **Localized extension metadata** lives in
   [`snake/_locales/`](snake/_locales) as `messages.json` files named by Chrome
   locale code (for example `en`, `fr`, `ja`). Only use
   [locale codes Chrome supports](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales).
+  Add each new locale to `expectedChromeLocales` in [`scripts/validate.js`](scripts/validate.js).
 - **Chrome Web Store description copy** lives in
   [`store-listing/description.md`](store-listing/description.md). Keep it
   concise and focused on the extension's functionality.
