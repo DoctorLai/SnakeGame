@@ -187,20 +187,29 @@
   /** Reset the snake, score and apple to a fresh game. */
   SnakeGame.prototype.reset = function () {
     this.snake = createSnake(this.grid, this.randomDirection());
+    this.turned = false;
+    this.nextTurn = null;
     this.score = 0;
     this.apple = placeApple(this.gridCount, this.grid, this.rng, this.snake.cells);
     return this;
   };
 
   /**
-   * Apply a key press to the snake's direction.
-   * @returns {boolean} true when the direction actually changed.
+   * Apply a key press to the snake's direction. The snake turns once per step, so
+   * a second turn waits for the next step: applied at once, it could reverse the
+   * snake onto itself.
+   * @returns {boolean} true when the key press turns the snake.
    */
   SnakeGame.prototype.setDirection = function (keyCode) {
     var d = getNextDirection(this.snake, keyCode, this.grid);
     if (!d) return false;
+    if (this.turned) {
+      this.nextTurn = d;
+      return true;
+    }
     this.snake.dx = d.dx;
     this.snake.dy = d.dy;
+    this.turned = true;
     return true;
   };
 
@@ -216,6 +225,13 @@
 
     snake.x += snake.dx;
     snake.y += snake.dy;
+
+    this.turned = this.nextTurn !== null;
+    if (this.turned) {
+      snake.dx = this.nextTurn.dx;
+      snake.dy = this.nextTurn.dy;
+      this.nextTurn = null;
+    }
 
     if (options.wrap) {
       snake.x = wrapCoordinate(snake.x, this.width, this.grid);

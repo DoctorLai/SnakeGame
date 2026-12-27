@@ -241,6 +241,32 @@ describe("SnakeGame", () => {
     expect(game.setDirection(99)).toBe(false);
   });
 
+  test("a second turn before the next step waits its turn", () => {
+    const game = new SnakeGame({ rng: () => 0.2 }); // moving right
+    game.apple = { x: 999, y: 999 };
+    for (let i = 0; i < 4; i++) game.step();
+    const { x, y } = game.snake;
+
+    // Applied at once, this quick U-turn would reverse the snake onto itself.
+    expect(game.setDirection(KEY.UP)).toBe(true);
+    expect(game.setDirection(KEY.LEFT)).toBe(true);
+    expect(game.step()).toEqual({ type: "move" });
+    expect(game.snake).toMatchObject({ x: x, y: y - 16 });
+    expect(game.step()).toEqual({ type: "move" });
+    expect(game.snake).toMatchObject({ x: x - 16, y: y - 16 });
+  });
+
+  test("reset forgets a waiting turn", () => {
+    const game = new SnakeGame({ rng: () => 0.2 }); // moving right
+    game.setDirection(KEY.UP);
+    game.setDirection(KEY.LEFT);
+    game.reset();
+    game.apple = { x: 999, y: 999 };
+    game.step();
+    game.step();
+    expect(game.snake).toMatchObject({ x: 192, y: 160, dx: 16, dy: 0 });
+  });
+
   test("step moves the snake one cell and grows the body", () => {
     const game = new SnakeGame({ rng: () => 0.2 });
     game.snake = { x: 160, y: 160, dx: 16, dy: 0, cells: [{ x: 160, y: 160 }], maxCells: 4 };
