@@ -129,27 +129,38 @@
   }
 
   /**
-   * Pick a random apple position that does not overlap the snake body.
-   * @param {number} gridCount number of cells per axis (e.g. 25)
+   * Pick a random apple position, avoiding the snake whenever a free cell exists.
+   * @param {number} gridCount number of columns
    * @param {number} grid cell size in pixels
    * @param {function} [rng] optional random source
    * @param {Array<{x:number,y:number}>} [occupied] cells to avoid
+   * @param {number} [rowCount] number of rows (defaults to a square board)
    */
-  function placeApple(gridCount, grid, rng, occupied) {
+  function placeApple(gridCount, grid, rng, occupied, rowCount = gridCount) {
     occupied = occupied || [];
-    var x,
-      y,
-      onSnake,
-      tries = 0;
-    do {
-      x = getRandomInt(0, gridCount, rng) * grid;
-      y = getRandomInt(0, gridCount, rng) * grid;
-      onSnake = occupied.some(function (c) {
-        return c.x === x && c.y === y;
+    function isFree(cell) {
+      return !occupied.some(function (segment) {
+        return cellsEqual(segment, cell);
       });
-      tries++;
-    } while (onSnake && tries < 1000);
-    return { x: x, y: y };
+    }
+
+    var apple;
+    for (var tries = 0; tries < 1000; tries++) {
+      apple = {
+        x: getRandomInt(0, gridCount, rng) * grid,
+        y: getRandomInt(0, rowCount, rng) * grid
+      };
+      if (isFree(apple)) return apple;
+    }
+
+    // Random draws can miss the last free cell on a crowded board.
+    for (var row = 0; row < rowCount; row++) {
+      for (var col = 0; col < gridCount; col++) {
+        var cell = { x: col * grid, y: row * grid };
+        if (isFree(cell)) return cell;
+      }
+    }
+    return apple;
   }
 
   /** Build a fresh snake centred near the top-left, 4 cells long. */
@@ -173,6 +184,7 @@
     this.height = options.height || DEFAULTS.height;
     this.grid = options.grid || DEFAULTS.grid;
     this.gridCount = Math.floor(this.width / this.grid);
+    this.gridRows = Math.floor(this.height / this.grid);
     this.rng = options.rng || Math.random;
     this.speeds = options.speeds || SPEED;
     this.reset();
@@ -190,7 +202,7 @@
     this.turned = false;
     this.nextTurn = null;
     this.score = 0;
-    this.apple = placeApple(this.gridCount, this.grid, this.rng, this.snake.cells);
+    this.apple = placeApple(this.gridCount, this.grid, this.rng, this.snake.cells, this.gridRows);
     return this;
   };
 
@@ -253,7 +265,7 @@
       snake.maxCells++;
       this.score++;
       ate = true;
-      this.apple = placeApple(this.gridCount, this.grid, this.rng, snake.cells);
+      this.apple = placeApple(this.gridCount, this.grid, this.rng, snake.cells, this.gridRows);
     }
 
     // Collision with own body (head against any other cell).

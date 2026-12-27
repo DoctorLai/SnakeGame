@@ -14,12 +14,6 @@
   <a href="CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
-<p align="left">
-  <a href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"><img alt="Chrome Web Store" src="https://img.shields.io/chrome-web-store/v/fbbeckekbefhhmabpfjgpjobkmnfjbec?label=Chrome%20Web%20Store&logo=googlechrome&logoColor=white"></a>
-  <a href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"><img alt="Users" src="https://img.shields.io/chrome-web-store/users/fbbeckekbefhhmabpfjgpjobkmnfjbec?label=users&color=success"></a>
-  <a href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"><img alt="Rating" src="https://img.shields.io/chrome-web-store/rating/fbbeckekbefhhmabpfjgpjobkmnfjbec"></a>
-</p>
-
 <details>
 <summary>Repository activity and languages</summary>
 
@@ -43,6 +37,7 @@
 
 </details>
 
+[Chrome Web Store](https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec) ·
 [Tutorial](https://doctorlai.github.io/SnakeGame/) · [Ask DeepWiki](https://deepwiki.com/doctorlai/snakegame)
 
 <p align="left">
@@ -59,7 +54,7 @@
 - **Selectable speed**: Slow, Normal, Fast, or Auto (speeds up as you grow).
 - **Wall mode toggle**: die on the walls or pass through them.
 - **Best-score tracking** synced across devices via `chrome.storage.sync`.
-- **Fair apple spawns** that never appear underneath the snake.
+- **Fair apple spawns** on an empty cell whenever one is available.
 - **Fullscreen mode** for browser play: scale the board up to fill your screen.
 - **25 languages** out of the box (see [Internationalization](#internationalization)).
 - **Fully offline** and self-contained: no tracking, no network calls.
@@ -75,6 +70,9 @@
 | Pause / resume            | `Space`            | -                 |
 | Restart (after Game Over) | Any key            | Tap               |
 | Fullscreen (browser)      | `Esc` exits        | Fullscreen button |
+
+From the Chrome toolbar popup, **Fullscreen** can open a new game in a separate
+window. Close that window with `Ctrl+W` (`Cmd+W` on Mac).
 
 ## Play
 
@@ -100,7 +98,7 @@ npm install
 
 | Task                   | Command                |
 | ---------------------- | ---------------------- |
-| Run all CI checks      | `npm run check`        |
+| Run project checks     | `npm run check`        |
 | Run the test suite     | `npm test`             |
 | Watch mode             | `npm run test:watch`   |
 | Coverage report        | `npm run coverage`     |
@@ -136,9 +134,10 @@ as the dashboard description.
 
 ## Tutorial site
 
-CI deploys the [tutorial](https://doctorlai.github.io/SnakeGame/) in [`docs/`](docs)
-to GitHub Pages from `main`. To turn its ads on or off or change the AdSense
-client ID, edit [`docs/site.json`](docs/site.json).
+`npm run build:site` builds the [tutorial](https://doctorlai.github.io/SnakeGame/)
+from [`docs/`](docs) into `dist/site/`. CI deploys that directory to GitHub Pages
+on pushes to `main`. To turn ads on or off or change the AdSense client ID, edit
+[`docs/site.json`](docs/site.json).
 
 ## Quality checks
 

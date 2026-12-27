@@ -186,6 +186,15 @@ describe("placeApple", () => {
     expect(apple).toEqual({ x: 192, y: 192 });
   });
 
+  test("finds the last free cell even if every random draw misses it", () => {
+    const occupied = [
+      { x: 0, y: 0 },
+      { x: 16, y: 0 },
+      { x: 0, y: 16 }
+    ];
+    expect(placeApple(2, 16, () => 0, occupied)).toEqual({ x: 16, y: 16 });
+  });
+
   test("always lands inside the board with the default rng", () => {
     for (let i = 0; i < 100; i++) {
       const apple = placeApple(25, 16);
@@ -379,6 +388,18 @@ describe("SnakeGame", () => {
     expect(game.width).toBe(320);
     expect(game.height).toBe(240);
     expect(game.gridCount).toBe(20);
+  });
+
+  test.each([
+    [320, 240],
+    [240, 320]
+  ])("uses the whole %i x %i board for initial and replacement apples", (width, height) => {
+    const game = new SnakeGame({ width, height, grid: 16, rng: () => 0.99 });
+    const bottomRight = { x: width - 16, y: height - 16 };
+    expect(game.apple).toEqual(bottomRight);
+    game.apple = { x: game.snake.x + game.snake.dx, y: game.snake.y + game.snake.dy };
+    expect(game.step()).toEqual({ type: "eat" });
+    expect(game.apple).toEqual(bottomRight);
   });
 
   test("plays a short deterministic game end to end", () => {
