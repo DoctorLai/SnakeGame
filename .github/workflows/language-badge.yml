@@ -2,7 +2,7 @@ name: Update Language Badge
 
 on:
   push:
-    branches: ["master"]
+    branches: ["main"]
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:

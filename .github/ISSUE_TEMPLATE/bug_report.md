@@ -8,7 +8,7 @@ assignees: ""
 
 ## Before submitting
 
-- [ ] I am using the latest release or the latest revision from `master`.
+- [ ] I am using the latest release or the latest revision from `main`.
 - [ ] I searched open and closed issues for the same problem.
 - [ ] This is not a security vulnerability (see `SECURITY.md` for private reporting).
 

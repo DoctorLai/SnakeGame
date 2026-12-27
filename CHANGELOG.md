@@ -75,4 +75,4 @@ tooling. Chrome extension packages use the matching numeric version.
 - Fullscreen URLs no longer accumulate duplicate hash fragments.
 
 Earlier history is available in the
-[Git repository](https://github.com/doctorlai/snakegame/commits/master/).
+[Git repository](https://github.com/doctorlai/snakegame/commits/main/).
