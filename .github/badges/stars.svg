@@ -1,0 +1,14 @@
+<svg width="54" height="20" viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="stars: 4">
+  <title>stars: 4</title>
+  <g>
+    <rect fill="#555" width="370" height="200"/>
+    <rect fill="#176ca4" x="370" width="170" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="270" fill="#000" opacity="0.1">stars</text>
+    <text x="50" y="138" textLength="270" fill="#fff">stars</text>
+    <text x="425" y="148" textLength="70" fill="#000" opacity="0.1">4</text>
+    <text x="415" y="138" textLength="70" fill="#fff">4</text>
+  </g>
+  
+</svg>

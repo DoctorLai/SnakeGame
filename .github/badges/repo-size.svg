@@ -1,0 +1,14 @@
+<svg width="111.6" height="20" viewBox="0 0 1116 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="repo size: 1.8 MiB">
+  <title>repo size: 1.8 MiB</title>
+  <g>
+    <rect fill="#555" width="599" height="200"/>
+    <rect fill="#176ca4" x="599" width="517" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="499" fill="#000" opacity="0.1">repo size</text>
+    <text x="50" y="138" textLength="499" fill="#fff">repo size</text>
+    <text x="654" y="148" textLength="417" fill="#000" opacity="0.1">1.8 MiB</text>
+    <text x="644" y="138" textLength="417" fill="#fff">1.8 MiB</text>
+  </g>
+  
+</svg>

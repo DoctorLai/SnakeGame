@@ -1,0 +1,14 @@
+<svg width="149.2" height="20" viewBox="0 0 1492 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="top language: JavaScript">
+  <title>top language: JavaScript</title>
+  <g>
+    <rect fill="#555" width="824" height="200"/>
+    <rect fill="#176ca4" x="824" width="668" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="724" fill="#000" opacity="0.1">top language</text>
+    <text x="50" y="138" textLength="724" fill="#fff">top language</text>
+    <text x="879" y="148" textLength="568" fill="#000" opacity="0.1">JavaScript</text>
+    <text x="869" y="138" textLength="568" fill="#fff">JavaScript</text>
+  </g>
+  
+</svg>

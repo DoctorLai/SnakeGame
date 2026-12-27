@@ -1,0 +1,14 @@
+<svg width="83.3" height="20" viewBox="0 0 833 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="languages: 3">
+  <title>languages: 3</title>
+  <g>
+    <rect fill="#555" width="663" height="200"/>
+    <rect fill="#176ca4" x="663" width="170" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="563" fill="#000" opacity="0.1">languages</text>
+    <text x="50" y="138" textLength="563" fill="#fff">languages</text>
+    <text x="718" y="148" textLength="70" fill="#000" opacity="0.1">3</text>
+    <text x="708" y="138" textLength="70" fill="#fff">3</text>
+  </g>
+  
+</svg>

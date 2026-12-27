@@ -1,0 +1,14 @@
+<svg width="76.6" height="20" viewBox="0 0 766 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="watchers: 1">
+  <title>watchers: 1</title>
+  <g>
+    <rect fill="#555" width="596" height="200"/>
+    <rect fill="#176ca4" x="596" width="170" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="496" fill="#000" opacity="0.1">watchers</text>
+    <text x="50" y="138" textLength="496" fill="#fff">watchers</text>
+    <text x="651" y="148" textLength="70" fill="#000" opacity="0.1">1</text>
+    <text x="641" y="138" textLength="70" fill="#fff">1</text>
+  </g>
+  
+</svg>

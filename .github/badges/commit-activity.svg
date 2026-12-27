@@ -1,0 +1,14 @@
+<svg width="142.8" height="20" viewBox="0 0 1428 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="commits in 30 days: 23">
+  <title>commits in 30 days: 23</title>
+  <g>
+    <rect fill="#555" width="1188" height="200"/>
+    <rect fill="#237a42" x="1188" width="240" height="200"/>
+  </g>
+  <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
+    <text x="60" y="148" textLength="1088" fill="#000" opacity="0.1">commits in 30 days</text>
+    <text x="50" y="138" textLength="1088" fill="#fff">commits in 30 days</text>
+    <text x="1243" y="148" textLength="140" fill="#000" opacity="0.1">23</text>
+    <text x="1233" y="138" textLength="140" fill="#fff">23</text>
+  </g>
+  
+</svg>
