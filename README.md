@@ -11,8 +11,7 @@
   <a href="https://nodejs.org"><img alt="Node.js 22.13+ or 24+" src="https://img.shields.io/badge/node-22.13%2B%20%7C%2024%2B-brightgreen?logo=node.js&logoColor=white"></a>
   <a href="snake/manifest.json"><img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-blue"></a>
   <a href="package.json"><img alt="Code style: Prettier" src="https://img.shields.io/badge/code%20style-prettier-ff69b4?logo=prettier&logoColor=white"></a>
-  <a href=".github/workflows/language-badge.yml"><img alt="JavaScript percentage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fsnakegame%2Fbadges%2F.github%2Fbadges%2Fjavascript.json"></a>
-  <a href="https://deepwiki.com/doctorlai/snakegame"><img alt="Ask DeepWiki" src="https://deepwiki.com/badge.svg"></a>
+  <a href="CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
 </p>
 
 <p align="left">
@@ -20,6 +19,9 @@
   <a href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"><img alt="Users" src="https://img.shields.io/chrome-web-store/users/fbbeckekbefhhmabpfjgpjobkmnfjbec?label=users&color=success"></a>
   <a href="https://chromewebstore.google.com/detail/simple-snake-game/fbbeckekbefhhmabpfjgpjobkmnfjbec"><img alt="Rating" src="https://img.shields.io/chrome-web-store/rating/fbbeckekbefhhmabpfjgpjobkmnfjbec"></a>
 </p>
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <p align="left">
   <a href="https://github.com/doctorlai/snakegame/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/doctorlai/snakegame?style=social"></a>
@@ -36,12 +38,16 @@
   <img alt="Language count" src="https://img.shields.io/github/languages/count/doctorlai/snakegame">
   <img alt="Repository size" src="https://img.shields.io/github/repo-size/doctorlai/snakegame">
   <img alt="Code size" src="https://img.shields.io/github/languages/code-size/doctorlai/snakegame">
-  <a href="CONTRIBUTING.md"><img alt="PRs Welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg"></a>
+  <a href=".github/workflows/language-badge.yml"><img alt="JavaScript percentage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fsnakegame%2Fbadges%2F.github%2Fbadges%2Fjavascript.json"></a>
 </p>
 
+</details>
+
+[Tutorial](https://doctorlai.github.io/SnakeGame/) · [Ask DeepWiki](https://deepwiki.com/doctorlai/snakegame)
+
 <p align="left">
-  <img height="450px" src="screenshot.jpg" alt="Simple Snake Game screenshot" width="420">
-  <img height="450px" src="https://github.com/user-attachments/assets/4f40a665-717d-4fc4-a256-36b494158470" />
+  <img height="450px" src="docs/popup.png" alt="Simple Snake Game screenshot">
+  <img height="450px" src="https://github.com/user-attachments/assets/4f40a665-717d-4fc4-a256-36b494158470" alt="Game Over screen with the final score" />
 </p>
 
 ## Features
@@ -56,7 +62,7 @@
 - **Fair apple spawns** that never appear underneath the snake.
 - **Fullscreen mode** for browser play: scale the board up to fill your screen.
 - **25 languages** out of the box (see [Internationalization](#internationalization)).
-- **Fully offline** and dependency-free at runtime: no tracking, no network calls.
+- **Fully offline** and self-contained: no tracking, no network calls.
 
 ## Controls
 
@@ -104,6 +110,7 @@ npm install
 | Check formatting only  | `npm run format:check` |
 | Validate metadata/i18n | `npm run validate`     |
 | Build the store `.zip` | `npm run build`        |
+| Build tutorial site    | `npm run build:site`   |
 | Check, then build      | `npm run release`      |
 
 All game logic lives in the pure, framework-free [`snake/js/engine.js`](snake/js/engine.js)
@@ -126,6 +133,12 @@ of [`snake/`](snake) with `manifest.json` at its root, which is exactly what the
 expects. Use `npm run release` to run the full check suite before packaging. When
 submitting the archive, use [`store-listing/description.md`](store-listing/description.md)
 as the dashboard description.
+
+## Tutorial site
+
+CI deploys the [tutorial](https://doctorlai.github.io/SnakeGame/) in [`docs/`](docs)
+to GitHub Pages from `main`. To turn its ads on or off or change the AdSense
+client ID, edit [`docs/site.json`](docs/site.json).
 
 ## Quality checks
 
@@ -160,8 +173,9 @@ snakegame/
 │   ├── _locales/          # Chrome Web Store locale metadata (25 languages)
 │   ├── css/ / bs/         # Styles and Bootstrap CSS
 │   └── images/
+├── docs/                  # Tutorial site and its AdSense settings
 ├── tests/                 # Vitest unit tests
-├── scripts/               # Build tooling (store .zip packaging)
+├── scripts/               # Build tooling (store .zip and tutorial site)
 ├── .github/workflows/     # CI pipeline
 └── package.json
 ```
@@ -208,8 +222,8 @@ it privately instead of opening a public issue.
 ## Privacy
 
 Simple Snake Game is fully offline and collects no personal data — it only stores
-your game settings via `chrome.storage.sync`. See the [Privacy Policy](PRIVACY.md)
-for details.
+your game settings via `chrome.storage.sync`. The tutorial site uses Google
+Analytics and AdSense. See the [Privacy Policy](PRIVACY.md) for details.
 
 ## Support
 
