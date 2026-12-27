@@ -18,21 +18,21 @@
 <summary>Repository activity and languages</summary>
 
 <p align="left">
-  <a href="https://github.com/doctorlai/snakegame/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/doctorlai/snakegame?style=social"></a>
-  <a href="https://github.com/doctorlai/snakegame/network/members"><img alt="GitHub forks" src="https://img.shields.io/github/forks/doctorlai/snakegame?style=social"></a>
-  <a href="https://github.com/doctorlai/snakegame/watchers"><img alt="GitHub watchers" src="https://img.shields.io/github/watchers/doctorlai/snakegame?style=social"></a>
+  <a href="https://github.com/doctorlai/snakegame/stargazers"><img alt="GitHub stars" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/stars.svg"></a>
+  <a href="https://github.com/doctorlai/snakegame/network/members"><img alt="GitHub forks" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/forks.svg"></a>
+  <a href="https://github.com/doctorlai/snakegame/watchers"><img alt="GitHub watchers" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/watchers.svg"></a>
 </p>
 
 <p align="left">
-  <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/doctorlai/snakegame">
-  <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/doctorlai/snakegame">
-  <a href="https://github.com/doctorlai/snakegame/issues"><img alt="GitHub open issues" src="https://img.shields.io/github/issues/doctorlai/snakegame"></a>
-  <a href="https://github.com/doctorlai/snakegame/pulls"><img alt="GitHub open pull requests" src="https://img.shields.io/github/issues-pr/doctorlai/snakegame"></a>
-  <img alt="Top language" src="https://img.shields.io/github/languages/top/doctorlai/snakegame">
-  <img alt="Language count" src="https://img.shields.io/github/languages/count/doctorlai/snakegame">
-  <img alt="Repository size" src="https://img.shields.io/github/repo-size/doctorlai/snakegame">
-  <img alt="Code size" src="https://img.shields.io/github/languages/code-size/doctorlai/snakegame">
-  <a href=".github/workflows/language-badge.yml"><img alt="JavaScript percentage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fsnakegame%2Fbadges%2F.github%2Fbadges%2Fjavascript.json"></a>
+  <img alt="GitHub last commit" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/last-commit.svg">
+  <img alt="GitHub commit activity" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/commit-activity.svg">
+  <a href="https://github.com/doctorlai/snakegame/issues"><img alt="GitHub open issues" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/issues.svg"></a>
+  <a href="https://github.com/doctorlai/snakegame/pulls"><img alt="GitHub open pull requests" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/pull-requests.svg"></a>
+  <img alt="Top language" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/top-language.svg">
+  <img alt="Language count" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/language-count.svg">
+  <img alt="Repository size" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/repo-size.svg">
+  <img alt="Code size" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/code-size.svg">
+  <a href=".github/workflows/language-badge.yml"><img alt="JavaScript percentage" src="https://raw.githubusercontent.com/DoctorLai/SnakeGame/badges/.github/badges/javascript.svg"></a>
 </p>
 
 </details>
@@ -109,7 +109,13 @@ npm install
 | Validate metadata/i18n | `npm run validate`     |
 | Build the store `.zip` | `npm run build`        |
 | Build tutorial site    | `npm run build:site`   |
+| Build README badges    | `npm run build:badges` |
 | Check, then build      | `npm run release`      |
+
+The [badge workflow](.github/workflows/language-badge.yml) publishes the repository
+activity and language SVGs to the `badges` branch daily and on pushes to `main`.
+To preview them in `dist/badges/`, run `npm run build:badges` with the GitHub CLI
+(`gh`) signed in.
 
 All game logic lives in the pure, framework-free [`snake/js/engine.js`](snake/js/engine.js)
 module, which is what makes it easy to unit-test. The browser-facing code in
@@ -174,7 +180,7 @@ snakegame/
 │   └── images/
 ├── docs/                  # Tutorial site and its AdSense settings
 ├── tests/                 # Vitest unit tests
-├── scripts/               # Build tooling (store .zip and tutorial site)
+├── scripts/               # Build tooling (store .zip, tutorial site, and badges)
 ├── .github/workflows/     # CI pipeline
 └── package.json
 ```

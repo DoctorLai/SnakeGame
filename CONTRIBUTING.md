@@ -27,6 +27,7 @@ npm install
 | Validate metadata and i18n | `npm run validate`     |
 | Build the store `.zip`     | `npm run build`        |
 | Build the tutorial site    | `npm run build:site`   |
+| Build README badges (`gh`) | `npm run build:badges` |
 | Check, then build          | `npm run release`      |
 
 Please run `npm run check` before opening a pull request; CI runs the same
