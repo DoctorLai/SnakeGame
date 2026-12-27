@@ -158,7 +158,7 @@ snakegame/
 │   │   └── background.js  # Service worker
 │   ├── lang/              # In-app UI translations (25 languages)
 │   ├── _locales/          # Chrome Web Store locale metadata (25 languages)
-│   ├── css/ / bs/         # Styles and Bootstrap
+│   ├── css/ / bs/         # Styles and Bootstrap CSS
 │   └── images/
 ├── tests/                 # Vitest unit tests
 ├── scripts/               # Build tooling (store .zip packaging)

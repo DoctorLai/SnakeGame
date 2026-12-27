@@ -7,6 +7,14 @@ tooling. Chrome extension packages use the matching numeric version.
 
 ## Unreleased
 
+### Security
+
+- Removed the unused Bootstrap JavaScript from the extension, resolving two
+  CodeQL "DOM text reinterpreted as HTML" alerts. Bootstrap CSS is unchanged.
+- Overrode `archiver`'s `readdir-glob` dependency with 4.x so that the build
+  tooling uses a patched `minimatch` (CVE-2026-118764 and CVE-2026-140006). The
+  override can be dropped once `archiver` depends on `readdir-glob` 4 itself.
+
 ## 1.5.2 - 2026-08-10
 
 ### Changed
@@ -67,4 +75,4 @@ tooling. Chrome extension packages use the matching numeric version.
 - Fullscreen URLs no longer accumulate duplicate hash fragments.
 
 Earlier history is available in the
-[Git repository](https://github.com/doctorlai/snakegame/commits/master/).
+[Git repository](https://github.com/doctorlai/snakegame/commits/main/).
