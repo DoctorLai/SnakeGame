@@ -1,5 +1,5 @@
-<svg width="117.9" height="20" viewBox="0 0 1179 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="code size: 64.1 KiB">
-  <title>code size: 64.1 KiB</title>
+<svg width="117.9" height="20" viewBox="0 0 1179 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="code size: 76.0 KiB">
+  <title>code size: 76.0 KiB</title>
   <g>
     <rect fill="#555" width="609" height="200"/>
     <rect fill="#176ca4" x="609" width="570" height="200"/>
@@ -7,8 +7,8 @@
   <g aria-hidden="true" text-anchor="start" font-family="Verdana,DejaVu Sans,sans-serif" font-size="110">
     <text x="60" y="148" textLength="509" fill="#000" opacity="0.1">code size</text>
     <text x="50" y="138" textLength="509" fill="#fff">code size</text>
-    <text x="664" y="148" textLength="470" fill="#000" opacity="0.1">64.1 KiB</text>
-    <text x="654" y="138" textLength="470" fill="#fff">64.1 KiB</text>
+    <text x="664" y="148" textLength="470" fill="#000" opacity="0.1">76.0 KiB</text>
+    <text x="654" y="138" textLength="470" fill="#fff">76.0 KiB</text>
   </g>
   
 </svg>
